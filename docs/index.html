@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070c17">
+  <meta name="description" content="使用五元模型或神经网络，在本地联想下一个汉字。">
+  <title>字潮 · 汉字联想</title>
+  <link rel="stylesheet" href="editor.css">
+  <script src="engine.js" defer></script>
+  <script src="model/core.js" defer></script>
+  <script src="neural.js" defer></script>
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <canvas id="tide" aria-hidden="true"></canvas>
+  <script src="tide.js" defer></script>
+  <main>
+    <header>
+      <strong><i aria-hidden="true"></i>字潮</strong>
+      <span class="local">本地联想</span>
+      <button id="help" aria-haspopup="dialog">使用说明</button>
+    </header>
+    <h1>汉字联想</h1>
+    <div class="desk">
+      <div class="toolbar">
+        <div class="modes" role="group" aria-label="联想模型">
+          <button type="button" data-mode="five" aria-pressed="true">五元模型</button>
+          <button type="button" data-mode="neural" aria-pressed="false">神经网络模型</button>
+        </div>
+        <div class="actions"><button id="undo" disabled>↶ 撤销</button><button id="copy" disabled>复制</button></div>
+      </div>
+      <textarea id="draft" aria-label="输入文字" spellcheck="false" placeholder="在这里输入中文…" aria-describedby="candidate-hint"></textarea>
+      <div class="results">
+        <div class="row-head"><h2>下一个字</h2><span id="candidate-hint">点击候选字插入正文</span></div>
+        <div id="candidates" role="group" aria-label="候选字"></div>
+      </div>
+      <p id="editor-message" role="status"></p>
+    </div>
+  </main>
+  <dialog aria-labelledby="instructions">
+    <form method="dialog"><button aria-label="关闭">×</button></form>
+    <h2 id="instructions">使用说明</h2>
+    <p>输入或粘贴中文，把光标放在汉字后。点击一个候选字，就能接着写。</p>
+    <p>五元模型参考前 4 个字，适合固定搭配。神经网络参考最多 32 个字，适合日常对话。随时切换，比较同一句话的候选。</p>
+    <p>「撤销」可取消刚点选的字。关闭前用「复制」保存全文。</p>
+    <section id="downloads" hidden><h3>下载离线版</h3><a href="https://github.com/FunnMon/hanzi-flow/releases/latest/download/Hanzi-Mac.zip">Mac</a>　<a href="https://github.com/FunnMon/hanzi-flow/releases/latest/download/Hanzi-Windows.zip">Windows</a></section>
+  </dialog>
+</body>
+</html>
